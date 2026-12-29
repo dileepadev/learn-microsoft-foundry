@@ -11,6 +11,13 @@ You need:
 - [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli), signed in with `az login`.
 - Python 3.11 or later and [uv](https://docs.astral.sh/uv/getting-started/installation/).
 
+### Which model to deploy
+
+Start with `gpt-5-mini`, the model in Microsoft's own quickstart. Two limits to know, both checked on 30 December 2026:
+
+- **Free and student subscriptions:** Azure gives them no quota for `gpt-5-mini`. The free tier lists `gpt-4.1-mini`, but that model is closed to subscriptions that never used it. Plan on a [pay-as-you-go subscription](https://learn.microsoft.com/azure/foundry/openai/quotas-limits).
+- **Function calling:** Microsoft's [tool support table](https://learn.microsoft.com/azure/foundry/agents/concepts/limits-quotas-regions#tool-support-by-region-and-model) does not list it for `gpt-5-mini` agents. If `function_tool.py` fails with a tool error, deploy `gpt-5.1`, which the table lists for every tool used here.
+
 ## Set up
 
 From this folder, install the packages:
