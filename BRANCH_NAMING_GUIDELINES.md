@@ -2,14 +2,9 @@
 
 When creating a new branch, please follow this naming convention to maintain consistency and clarity in communication regarding the nature of changes.
 
-## Protected Branches
+## Main Branch
 
-These branches are protected and can only be updated by repository administrators. As a contributor, do **not** commit directly to these branches.
-
-| Branch Name | Description                                                                            |
-| ----------- | -------------------------------------------------------------------------------------- |
-| `main`      | The stable, production-ready version of the website.                                   |
-| `dev`       | The development branch containing features and bug fixes not yet ready for production. |
+`main` holds the reviewed version of the course and samples. Do **not** commit to it directly. Create a branch from `main` and open a pull request.
 
 ## Contributing Branches
 
@@ -30,10 +25,10 @@ These branches are open for contributions from all contributors. Follow these na
 
 Here are a few examples of valid branch names:
 
-- `feat/user-auth` - Add user authentication feature.
-- `fix/login` - Bug fix for the login functionality.
-- `docs/readme` - Update to the README documentation.
+- `feat/foundry-iq-sample` - Add a sample that uses a Foundry IQ knowledge base.
+- `fix/file-search-cleanup` - Fix the clean-up in the file search sample.
+- `docs/model-retirement` - Update the model retirement dates.
 - `style/formatting` - Code style formatting changes.
-- `refactor/database` - Refactor the database connection handling.
-- `test/authentication` - Tests for the authentication service.
+- `refactor/common` - Simplify the setup that the samples share.
+- `test/streaming` - Tests for the streaming sample.
 - `chore/dependencies` - Update dependencies.

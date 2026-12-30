@@ -1,6 +1,6 @@
 # Python samples
 
-Ten small programs that go with the [course](../../README.md). Each one shows a single idea and can run on its own.
+Ten small programs that go with the [course](../../docs/README.md). Each one shows a single idea and can run on its own.
 
 ## Before you start
 

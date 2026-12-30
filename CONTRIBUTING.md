@@ -45,13 +45,64 @@ Thank you for your interest in contributing to [learn-microsoft-foundry](https:/
 
 ## Guidelines
 
-- Follow the project's code style.
-- Update documentation if necessary.
-- Add tests if applicable.
-- Ensure all tests pass before submitting your changes.
 - Keep your pull request focused and avoid unrelated changes.
+- Run the checks below before you submit your changes.
+
+### Keep the course accurate
+
+- **Check facts on [Microsoft Learn](https://learn.microsoft.com/azure/foundry/)**, not in blog posts or from memory. Link the page you used.
+- **Update the "Last checked" date** only when you have checked the whole page.
+- **Mark preview features** with "(preview)".
+- **Give a date** for facts that change, such as retirement dates, quotas, and regions.
+- **Write in plain English.** Use short sentences, and explain a term the first time you use it.
+- **Do not copy text** from the documentation. Explain it in your own words.
+- **Say what you tested.** If you changed a sample, tell us whether you ran it with a real Foundry project.
+
+### Keep the samples small
+
+- One idea in each file.
+- Sign in with Microsoft Entra ID. Never use keys, and never commit a `.env` file.
+- Delete everything the sample creates, even when it fails.
+- Add a test. The tests do not call Azure, so anyone can run them.
+
+### Run the checks
+
+From the root of the repository, check the Markdown and the links. You need Node.js and Python:
+
+```bash
+npx markdownlint-cli2
+```
+
+```bash
+python3 scripts/check_links.py --external
+```
+
+From `samples/python`, check the code. You need [uv](https://docs.astral.sh/uv/):
+
+```bash
+uv run ruff check
+```
+
+```bash
+uv run ruff format --check
+```
+
+```bash
+uv run pyright
+```
+
+```bash
+uv run pytest
+```
+
+CI runs the same checks on every pull request. It checks external links once a week.
+
+### Files to know
+
 - Refer to the following templates and guidelines before submitting your changes:
   - [learn-microsoft-foundry/](./) - Root directory of the repository
+    - [docs/](./docs) - The course
+    - [samples/python/](./samples/python) - The Python samples and their tests
     - [.github/](./.github) - GitHub-specific files (workflows, templates, etc.)
       - [ISSUE_TEMPLATE/](./.github/ISSUE_TEMPLATE) - Contains all issue templates
         - [bug_report.md](./.github/ISSUE_TEMPLATE/bug_report.md) - Template for reporting bugs

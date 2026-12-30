@@ -18,15 +18,19 @@ Version numbers follow the structure:
 
 `MAJOR.MINOR.PATCH`
 
-- **MAJOR** – Incompatible API changes or major breaking updates  
-- **MINOR** – Backward-compatible functionality and feature additions  
-- **PATCH** – Backward-compatible bug fixes and small improvements
+This is a course, so the parts mean:
+
+- **MAJOR** – The course is reorganized, or old links and samples stop working
+- **MINOR** – New modules or samples, or a rewrite of a module
+- **PATCH** – Corrections, updated facts, and small improvements
+
+While the version starts with `0`, a minor release can also move or rename pages.
 
 ### Examples
 
-- `1.0.0` – First stable release  
-- `1.1.0` – Adds a new endpoint or feature  
-- `1.1.1` – Fixes a bug or makes a minor improvement
+- `0.1.0` – First release
+- `0.2.0` – Adds a module about hosted agents
+- `0.2.1` – Corrects a model retirement date
 
 ## Release Process
 
@@ -34,26 +38,26 @@ All notable changes are documented in the [CHANGELOG.md](CHANGELOG.md) file.
 
 ### Typical Steps
 
-1. Complete all features and fixes planned for the release
-2. Update the `CHANGELOG.md` with categorized entries:  
+1. Merge everything planned for the release, and check that CI passes on `main`
+2. Move the entries in `CHANGELOG.md` from **Unreleased** to a section with the version and date:
    - **Added**, **Changed**, **Fixed**, **Removed**
-3. Bump the version number in `package.json` (and `package-lock.json` if needed)
-4. Commit changes with a version-related message (e.g. `chore: release v1.2.0`)
-5. Tag the release:
+3. Set the same version in `samples/python/pyproject.toml`, then run `uv lock` in that folder
+4. Commit on a `chore/release-vX.Y.Z` branch and merge it with a pull request
+5. Tag the merged commit on `main`:
 
    ```bash
-   git tag v1.2.0
-   git push origin v1.2.0
-    ````
+   git tag v0.2.0
+   git push origin v0.2.0
+   ```
 
-6. (Optional) Create a GitHub release and paste the relevant changelog section
+6. Create a GitHub release and paste the changelog section
 
 ## Pre-release Versions
 
 For beta or release candidates, we use suffixes:
 
-- `1.2.0-beta.1` – Beta release
-- `2.0.0-rc.1` – Release candidate
+- `0.2.0-beta.1` – Beta release
+- `1.0.0-rc.1` – Release candidate
 
 These versions are intended for testing and may not be fully stable.
 
@@ -68,7 +72,7 @@ git tag
 View differences between versions:
 
 ```bash
-git log v1.1.0..v1.2.0
+git log v0.1.0..v0.2.0
 ```
 
 ## Questions or Issues?
