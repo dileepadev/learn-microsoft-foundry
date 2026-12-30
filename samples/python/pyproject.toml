@@ -1,0 +1,47 @@
+[project]
+name = "learn-microsoft-foundry-samples"
+version = "0.1.0"
+description = "Python samples for the Learn Microsoft Foundry course"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "azure-ai-projects>=2.12.1,<3",
+    "azure-core-tracing-opentelemetry>=1.0.0b13",
+    "azure-identity>=1.27.1",
+    "openai>=3.76.1,<4",
+    "opentelemetry-sdk>=1.45",
+    "pydantic>=2.14",
+    "python-dotenv>=1.2",
+]
+
+[dependency-groups]
+dev = [
+    "httpx2>=2.18",
+    "pyright>=1.1.414",
+    "pytest>=9.2",
+    "ruff>=0.17.8",
+]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[tool.pyright]
+pythonVersion = "3.11"
+typeCheckingMode = "standard"
+include = ["."]
+exclude = [".venv", "**/__pycache__"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+filterwarnings = [
+    # OpenAI's own Evals API, not the one Foundry runs. See evaluate_agent.py.
+    "ignore:The Evals API is deprecated:DeprecationWarning",
+]
